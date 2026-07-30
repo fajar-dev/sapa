@@ -1,4 +1,4 @@
-import { pgTable, uuid, timestamp } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, text, timestamp } from 'drizzle-orm/pg-core';
 import { workspaces } from './workspaces.js';
 import { users } from './users.js';
 import { roles } from './roles.js';
@@ -13,20 +13,18 @@ export type MemberStatus = (typeof memberStatus)[keyof typeof memberStatus];
 export const workspaceMembers = pgTable('workspace_members', {
   workspaceId: uuid('workspace_id')
     .notNull()
-    .references(() => workspaces.id, { onDelete: 'cascade' }),
+    .$references(() => workspaces.id, { onDelete: 'cascade' }),
   userId: uuid('user_id')
     .notNull()
-    .references(() => users.id, { onDelete: 'cascade' }),
-  roleId: uuid('role_id')
-    .notNull()
-    .references(() => roles.id),
-  status: pgTable.column('status', memberStatus)
+    .$references(() => users.id, { onDelete: 'cascade' }),
+  roleId: uuid('role_id').notNull().$references(() => roles.id),
+  status: text('status')
     .$type<MemberStatus>()
     .notNull()
     .$default(() => 'active' as const),
   joinedAt: timestamp('joined_at', { withTimezone: true })
     .notNull()
-    .defaultNow(),
+    .$defaultNow(),
 });
 
 // Primary key dan index
