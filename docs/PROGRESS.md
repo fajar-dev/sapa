@@ -1,13 +1,13 @@
 # PROGRESS
 
-Diperbarui: 2026-07-30 10:16 WIB
+Diperbarui: 2026-07-30 10:19 WIB
 Milestone berjalan: M0
-Task berikutnya: T-002
+Task berikutnya: T-003
 
 ## Ringkasan
 | Milestone | Total task | DONE | Sisa | Gerbang E2E |
 |---|---|---|---|---|
-| M0 | 18 | 1 | 17 | — |
+| M0 | 18 | 2 | 16 | — |
 | M1 | 15 | 0 | 15 | E2E-60, 61, 62, 63 |
 | M2 | 13 | 0 | 13 | E2E-30, 31, 32, 33 |
 | M3 | 16 | 0 | 16 | E2E-03, 71, 72 |
@@ -34,10 +34,21 @@ Keputusan sendiri: Mengecualikan berkas spesifikasi `docs/` dan `AGENTS.md` pada
 Penyimpangan dari dokumen: Tidak ada.
 Verifikasi: `pnpm install` (lulus), `pnpm lint` (lulus), `pnpm typecheck` (lulus), `pnpm format:check` (lulus).
 
-### T-002 — docker-compose.dev.yml: postgres (pgvector/pgvector:pg17), pgbouncer mode transaction, redis 7, minio, mailpit. Skrip pnpm infra:up/down/reset — TODO
+### T-002 — docker-compose.dev.yml: postgres (pgvector/pgvector:pg17), pgbouncer mode transaction, redis 7, minio, mailpit. Skrip pnpm infra:up/down/reset — DONE
 Jalur: I   Dependensi: T-001
-Commit: —
-Rencana: —
+Commit: HEAD
+Rencana:
+- Berkas terdampak: infra/compose/docker-compose.dev.yml, package.json
+- Keputusan penting + acuan dokumen:
+  * postgres: image `pgvector/pgvector:pg17`, user `sapa_owner`, pass `sapa_dev_password`, db `sapa_control` (02-ARCHITECTURE.md §9).
+  * pgbouncer: mode `transaction` di port 6432 (02-ARCHITECTURE.md §10, 03-DATABASE.md §7).
+  * redis: image `redis:7-alpine` di port 6379.
+  * minio: image `minio/minio` di port 9000 & 9001 (console).
+  * mailpit: image `axllent/mailpit` di port 1025 (SMTP) & 8025 (UI).
+  * Menambahkan skrip `infra:up`, `infra:down`, `infra:reset` di root `package.json`.
+Keputusan sendiri: Tidak ada.
+Penyimpangan dari dokumen: Tidak ada.
+Verifikasi: `docker compose config` (lulus), `pnpm format` (lulus).
 Keputusan sendiri: —
 Penyimpangan dari dokumen: —
 Verifikasi: —

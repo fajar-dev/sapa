@@ -1,0 +1,86 @@
+name: sapa-dev
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: sapa-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sapa_owner
+      POSTGRES_PASSWORD: sapa_dev_password
+      POSTGRES_DB: sapa_control
+    ports:
+      - '5432:5432'
+    volumes:
+      - sapa_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U sapa_owner -d sapa_control']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    container_name: sapa-pgbouncer
+    restart: unless-stopped
+    environment:
+      DB_USER: sapa_owner
+      DB_PASSWORD: sapa_dev_password
+      DB_HOST: postgres
+      DB_NAME: sapa_control
+      LISTEN_PORT: 6432
+      POOL_MODE: transaction
+      MAX_CLIENT_CONN: 1000
+      DEFAULT_POOL_SIZE: 50
+    ports:
+      - '6432:6432'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    container_name: sapa-redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - sapa_redisdata:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:RELEASE.2024-01-31T20-20-33Z
+    container_name: sapa-minio
+    restart: unless-stopped
+    entrypoint: sh
+    command: -c 'mkdir -p /data/sapa-uploads && minio server /data --console-address ":9001"'
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - sapa_miniodata:/data
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:9000/minio/health/live']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: sapa-mailpit
+    restart: unless-stopped
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+
+volumes:
+  sapa_pgdata:
+  sapa_redisdata:
+  sapa_miniodata:

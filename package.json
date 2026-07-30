@@ -10,7 +10,10 @@
     "test": "turbo test",
     "format": "prettier --write \"**/*.{js,ts,vue,json,md}\"",
     "format:check": "prettier --check \"**/*.{js,ts,vue,json,md}\"",
-    "prepare": "husky"
+    "prepare": "husky",
+    "infra:up": "docker compose -f infra/compose/docker-compose.dev.yml up -d",
+    "infra:down": "docker compose -f infra/compose/docker-compose.dev.yml down",
+    "infra:reset": "docker compose -f infra/compose/docker-compose.dev.yml down -v && docker compose -f infra/compose/docker-compose.dev.yml up -d"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.7.1",
