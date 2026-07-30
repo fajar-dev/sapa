@@ -1,0 +1,9 @@
+{
+  "extends": "@sapa/tsconfig",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": ["src/**/*.ts"],
+  "references": []
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@sapa/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "db:generate:control": "drizzle-kit generate:pg --schema=src/schema/control/*.ts --out=migrations/control",
+    "db:generate:tenant": "drizzle-kit generate:pg --schema=src/schema/tenant/*.ts --out=migrations/tenant",
+    "db:migrate:control": "drizzle-kit migrate pg --schema=src/schema/control/*.ts --dialect=postgresql --url=$CONTROL_DATABASE_URL",
+    "db:migrate:tenants": "node scripts/migrate-tenants.js"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.39.14",
+    "pg": "^8.15.6",
+    "uuid": "^11.0.5"
+  },
+  "devDependencies": {
+    "@sapa/tsconfig": "workspace:*",
+    "@types/node": "^22.13.4",
+    "@types/pg": "^8.10.9",
+    "drizzle-kit": "^0.31.16",
+    "typescript": "^5.7.3"
+  }
+}
