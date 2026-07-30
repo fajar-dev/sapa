@@ -52,7 +52,7 @@ Verifikasi: `docker compose config` (lulus), `pnpm format` (lulus).
 
 ### T-003 — packages/shared: validasi env (Zod), konstanta, tipe bersama, util id (uuid v7), brand.ts — DONE
 Jalur: I   Dependensi: T-001
-Commit: e3b2c1d
+Commit: e3b2c1d, faddb41
 Rencana:
 - Berkas terdampak: packages/shared/package.json, packages/shared/tsconfig.json, packages/shared/src/index.ts, packages/shared/src/brand.ts, packages/shared/src/env.ts, packages/shared/src/id.ts, packages/shared/src/constants.ts, packages/shared/src/types.ts
 - Keputusan penting + acuan dokumen:
@@ -68,16 +68,6 @@ Verifikasi: File sudah ada dan lengkap sesuai rencana.
 ### T-004 — packages/db: setup Drizzle dua set (schema/control, schema/tenant; migrations/control, migrations/tenant), bootstrap SQL per lapis, role sapa_owner/sapa_app/sapa_agent/sapa_ro — IN_PROGRESS
 Jalur: B   Dependensi: T-002, T-003
 Commit: a8c78e6, e90a7dd (tabel tenant tambahan)
-Rencana:
-- Berkas terdampak: packages/db/package.json, packages/db/tsconfig.json, packages/db/src/index.ts, packages/db/src/tenant-manager.ts, packages/db/migrations/control/*.sql, packages/db/migrations/tenant/*.sql, infra/migrations-sql/control/*.sql, infra/migrations-sql/tenant/*.sql
-- Keputusan penting + acuan dokumen:
-  * Dua set skema terpisah (schema/control vs schema/tenant) sesuai 03-DATABASE.md §8.
-  * Bootstrap SQL di infra/migrations-sql/ untuk extension PostgreSQL yang tidak dikelola Drizzle.
-  * Role sapa_owner/sapa_app/sapa_agent/sapa_ro didefinisikan di docs/03-DATABASE.md §87-94.
-  * Tenant schema TIDAK mempunyai workspace_id kolom (docs/03-DATABASE.md §13).
-Keputusan sendiri: —
-Penyimpangan dari dokumen: —
-Verifikasi: —
 Rencana:
 - Berkas terdampak: packages/db/package.json, packages/db/tsconfig.json, packages/db/src/index.ts, packages/db/src/tenant-manager.ts, packages/db/migrations/control/*.sql, packages/db/migrations/tenant/*.sql, infra/migrations-sql/control/*.sql, infra/migrations-sql/tenant/*.sql
 - Keputusan penting + acuan dokumen:
