@@ -22,7 +22,7 @@ Task berikutnya: T-002
 
 ### T-001 — Inisialisasi monorepo: pnpm workspace, Turborepo, TypeScript config bersama, ESLint + Prettier, Husky + lint-staged, commitlint (Conventional Commits) — DONE
 Jalur: I   Dependensi: —
-Commit: HEAD
+Commit: 743035d
 Rencana:
 - Berkas terdampak: package.json, pnpm-workspace.yaml, turbo.json, tsconfig.json, packages/tsconfig/package.json, packages/tsconfig/base.json, eslint.config.js, .prettierrc, .prettierignore, commitlint.config.js, .husky/pre-commit, .husky/commit-msg, .gitignore, .env.example
 - Keputusan penting + acuan dokumen:
