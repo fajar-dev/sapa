@@ -36,7 +36,7 @@ Verifikasi: `pnpm install` (lulus), `pnpm lint` (lulus), `pnpm typecheck` (lulus
 
 ### T-002 — docker-compose.dev.yml: postgres (pgvector/pgvector:pg17), pgbouncer mode transaction, redis 7, minio, mailpit. Skrip pnpm infra:up/down/reset — DONE
 Jalur: I   Dependensi: T-001
-Commit: HEAD
+Commit: badc911
 Rencana:
 - Berkas terdampak: infra/compose/docker-compose.dev.yml, package.json
 - Keputusan penting + acuan dokumen:
