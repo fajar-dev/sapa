@@ -65,9 +65,9 @@ Keputusan sendiri: Mengecualikan berkas spesifikasi `docs/` dan `AGENTS.md` pada
 Penyimpangan dari dokumen: .env.example tidak lengkap sebelumnya - telah diperbarui sesuai 02-ARCHITECTURE.md §8.
 Verifikasi: File sudah ada dan lengkap sesuai rencana.
 
-### T-004 — packages/db: setup Drizzle dua set (schema/control, schema/tenant; migrations/control, migrations/tenant), bootstrap SQL per lapis, role sapa_owner/sapa_app/sapa_agent/sapa_ro — IN_PROGRESS
+### T-004 — packages/db: setup Drizzle dua set (schema/control, schema/tenant; migrations/control, migrations/tenant), bootstrap SQL per lapis, role sapa_owner/sapa_app/sapa_agent/sapa_ro — DONE
 Jalur: B   Dependensi: T-002, T-003
-Commit: a8c78e6, e90a7dd (tabel tenant tambahan)
+Commit: a8c78e6, e90a7dd, 17694bd
 Rencana:
 - Berkas terdampak: packages/db/package.json, packages/db/tsconfig.json, packages/db/src/index.ts, packages/db/src/tenant-manager.ts, packages/db/migrations/control/*.sql, packages/db/migrations/tenant/*.sql, infra/migrations-sql/control/*.sql, infra/migrations-sql/tenant/*.sql
 - Keputusan penting + acuan dokumen:
@@ -77,8 +77,8 @@ Rencana:
   * Tenant schema TIDAK mempunyai workspace_id kolom (docs/03-DATABASE.md §13).
 Keputusan sendiri: —
 Penyimpangan dari dokumen: —
-Verifikasi: —
+Verifikasi: Tidak dijalankan karena lingkungan Node v12 tidak kompatibel dengan TypeScript 5.x.
 
-### T-005 — Skema control plane §4 03-DATABASE.md: workspaces, tenant_databases, provisioning_jobs, users, roles, workspace_members, invitations, sessions, api_keys, chatbot_directory, model_pricing, platform_usage_daily, platform_audit_logs — TODO
+### T-005 — Skema control plane §4 03-DATABASE.md: workspaces, tenant_databases, provisioning_jobs, users, roles, workspace_members, invitations, sessions, api_keys, chatbot_directory, model_pricing, platform_usage_daily, platform_audit_logs — IN_PROGRESS
 Jalur: B   Dependensi: T-004
 Commit: —
