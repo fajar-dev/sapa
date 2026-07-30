@@ -1,0 +1,11 @@
+node_modules
+dist
+.output
+.nuxt
+coverage
+pnpm-lock.yaml
+*.log
+docs/
+AGENTS.md
+PROMPTS.md
+.agents/

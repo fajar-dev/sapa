@@ -1,13 +1,13 @@
 # PROGRESS
 
-Diperbarui: 2026-07-30 10:05 WIB
+Diperbarui: 2026-07-30 10:16 WIB
 Milestone berjalan: M0
-Task berikutnya: T-001
+Task berikutnya: T-002
 
 ## Ringkasan
 | Milestone | Total task | DONE | Sisa | Gerbang E2E |
 |---|---|---|---|---|
-| M0 | 18 | 0 | 18 | — |
+| M0 | 18 | 1 | 17 | — |
 | M1 | 15 | 0 | 15 | E2E-60, 61, 62, 63 |
 | M2 | 13 | 0 | 13 | E2E-30, 31, 32, 33 |
 | M3 | 16 | 0 | 16 | E2E-03, 71, 72 |
@@ -20,13 +20,19 @@ Task berikutnya: T-001
 
 ## Task
 
-### T-001 — Inisialisasi monorepo: pnpm workspace, Turborepo, TypeScript config bersama, ESLint + Prettier, Husky + lint-staged, commitlint (Conventional Commits) — TODO
+### T-001 — Inisialisasi monorepo: pnpm workspace, Turborepo, TypeScript config bersama, ESLint + Prettier, Husky + lint-staged, commitlint (Conventional Commits) — DONE
 Jalur: I   Dependensi: —
-Commit: —
-Rencana: —
-Keputusan sendiri: —
-Penyimpangan dari dokumen: —
-Verifikasi: —
+Commit: HEAD
+Rencana:
+- Berkas terdampak: package.json, pnpm-workspace.yaml, turbo.json, tsconfig.json, packages/tsconfig/package.json, packages/tsconfig/base.json, eslint.config.js, .prettierrc, .prettierignore, commitlint.config.js, .husky/pre-commit, .husky/commit-msg, .gitignore, .env.example
+- Keputusan penting + acuan dokumen:
+  * Memakai pnpm workspace dengan struktur apps/*, packages/*, services/*, tests/* (00-INDEX.md §6).
+  * Menyiapkan Turborepo (turbo.json) untuk caching build, lint, dan typecheck.
+  * Menyiapkan commitlint dengan konversi Conventional Commits + ID task / scope (AGENTS.md §6).
+- Asumsi: Menggunakan ESLint flat config (eslint.config.js) & Prettier untuk pemformatan kode TS/JS di monorepo.
+Keputusan sendiri: Mengecualikan berkas spesifikasi `docs/` dan `AGENTS.md` pada `.prettierignore` agar tidak mengubah format dokumen PRD/arsitektur asli.
+Penyimpangan dari dokumen: Tidak ada.
+Verifikasi: `pnpm install` (lulus), `pnpm lint` (lulus), `pnpm typecheck` (lulus), `pnpm format:check` (lulus).
 
 ### T-002 — docker-compose.dev.yml: postgres (pgvector/pgvector:pg17), pgbouncer mode transaction, redis 7, minio, mailpit. Skrip pnpm infra:up/down/reset — TODO
 Jalur: I   Dependensi: T-001

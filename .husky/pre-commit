@@ -1,0 +1,2 @@
+source ~/.nvm/nvm.sh 2>/dev/null || true
+npx lint-staged
